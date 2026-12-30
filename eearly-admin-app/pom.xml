@@ -11,6 +11,12 @@
   <name>eearly-admin-app</name>
   <description>Runnable eEarly admin service: main class and application-level settings on top of the eearly-admin-service library</description>
 
+  <properties>
+    <!-- A runnable application, not a library: it is not published -->
+    <maven.deploy.skip>true</maven.deploy.skip>
+    <maven.source.skip>true</maven.source.skip>
+  </properties>
+
   <dependencies>
     <!-- The library with all configuration, core defaults and modules -->
     <dependency>
