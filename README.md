@@ -83,7 +83,7 @@ Export before starting the JAR (Spring does **not** auto-load `.env`):
 export MOBILE_SERVICE_BASE_URL=http://localhost:8081/api/v1
 export MOBILE_KEYCLOAK_BASE_URL=http://localhost:9091
 export MOBILE_KEYCLOAK_REALM=eearly-mobile
-export MOBILE_KEYCLOAK_ADMIN_CLIENT_SECRET=JTAk6BzrwcIumfUVh6TssRUbU7wTTZl5
+export MOBILE_KEYCLOAK_ADMIN_CLIENT_SECRET='<your-mobile-keycloak-admin-secret>'
 export GRPC_ADDRESS=static://localhost:8082
 
 # Hosted model (acceptance example). Local mock: http://localhost:3001

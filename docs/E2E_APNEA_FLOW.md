@@ -151,7 +151,7 @@ mvn clean package -Dmaven.test.skip=true
 export MOBILE_SERVICE_BASE_URL=http://localhost:8081/api/v1
 export MOBILE_KEYCLOAK_BASE_URL=http://localhost:9091
 export MOBILE_KEYCLOAK_REALM=eearly-mobile
-export MOBILE_KEYCLOAK_ADMIN_CLIENT_SECRET=JTAk6BzrwcIumfUVh6TssRUbU7wTTZl5
+export MOBILE_KEYCLOAK_ADMIN_CLIENT_SECRET='<your-mobile-keycloak-admin-secret>'
 export GRPC_ADDRESS=static://localhost:8082
 
 # Model base URL — no trailing /predict
@@ -189,7 +189,7 @@ export SPO2_CATALOG_ID=fedcba98-7654-3210-fedc-ba9876543216
 export HR_TYPE_ID=3d51f149-4eb2-42af-b217-8f5a754968eb
 export SPO2_TYPE_ID=0ecc92b4-dd67-4ed0-952d-cbbd05026332
 
-export MOBILE_KEYCLOAK_ADMIN_CLIENT_SECRET=JTAk6BzrwcIumfUVh6TssRUbU7wTTZl5
+export MOBILE_KEYCLOAK_ADMIN_CLIENT_SECRET='<your-mobile-keycloak-admin-secret>'
 ```
 
 | ID | Do **not** use for E2E |
