@@ -387,6 +387,42 @@ eearly-admin/
 
 ---
 
+## Using the core as a library
+
+The library modules and the BOM `eearly-admin-bom` are published by internal CI from `main` (snapshots) and from
+`v*` tags (releases). The runnable `eearly-admin-app` is not published. Import the BOM and add the library modules
+you need without versions:
+
+```xml
+<dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>si.result.eearly</groupId>
+      <artifactId>eearly-admin-bom</artifactId>
+      <version>1.0.0-SNAPSHOT</version>
+      <type>pom</type>
+      <scope>import</scope>
+    </dependency>
+  </dependencies>
+</dependencyManagement>
+
+<dependencies>
+  <dependency>
+    <groupId>si.result.eearly</groupId>
+    <artifactId>eearly-admin-service</artifactId>
+  </dependency>
+</dependencies>
+```
+
+For local development, run `./mvnw install` to put the artifacts into your local Maven repository.
+
+### Versioning and releases
+
+All POMs, including the BOM, carry the same literal version. A release sets that version in every `pom.xml`,
+tags the commit `v<version>`, and then sets the next `-SNAPSHOT` version.
+
+---
+
 ## Troubleshooting
 
 ### Flyway checksum / `1.0.0` not resolved

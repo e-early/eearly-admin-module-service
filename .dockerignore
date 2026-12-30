@@ -1,0 +1,9 @@
+.git
+**/target
+**/.env
+**/.env.*
+**/logs
+.idea
+.serena
+.junie
+**/*.iml

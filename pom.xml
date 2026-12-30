@@ -124,6 +124,21 @@
           <skip>true</skip>
         </configuration>
       </plugin>
+      <!-- Sources jars for the published library modules; the app module sets maven.source.skip -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-source-plugin</artifactId>
+        <version>3.3.1</version>
+        <executions>
+          <execution>
+            <id>attach-sources</id>
+            <phase>package</phase>
+            <goals>
+              <goal>jar-no-fork</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
       <plugin>
         <groupId>com.amashchenko.maven.plugin</groupId>
         <artifactId>gitflow-maven-plugin</artifactId>
@@ -150,5 +165,6 @@
     <module>eearly-admin-persistence-adapter</module>
     <module>eearly-admin-grpc-adapter</module>
     <module>eearly-admin-app</module>
+    <module>eearly-admin-bom</module>
   </modules>
 </project>

@@ -4,9 +4,7 @@ WORKDIR /build
 
 COPY . .
 
-COPY settings.xml /root/.m2/settings.xml
-
-RUN mvn clean deploy
+RUN mvn -B -ntp clean package -DskipTests
 
 FROM eclipse-temurin:21-jdk
 

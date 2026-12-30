@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!--
+    Deliberately has no <parent>: importing a BOM brings in its whole effective dependencyManagement,
+    so a parent would leak Spring Boot and third-party versions into consumers.
+    Keep <version> equal to the root pom's version (checked by BomTest in eearly-admin-service).
+  -->
+  <groupId>si.result.eearly</groupId>
+  <artifactId>eearly-admin-bom</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <name>eearly-admin-bom</name>
+  <description>Bill of materials for the eEarly admin core libraries</description>
+  <url>https://github.com/e-early/eearly-admin-module-service</url>
+
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>https://github.com/e-early/eearly-admin-module-service/blob/main/LICENSE</url>
+    </license>
+  </licenses>
+
+  <scm>
+    <connection>scm:git:https://github.com/e-early/eearly-admin-module-service.git</connection>
+    <developerConnection>scm:git:https://github.com/e-early/eearly-admin-module-service.git</developerConnection>
+    <url>https://github.com/e-early/eearly-admin-module-service</url>
+  </scm>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>si.result.eearly</groupId>
+        <artifactId>eearly-admin-domain</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>si.result.eearly</groupId>
+        <artifactId>eearly-admin-persistence-adapter</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>si.result.eearly</groupId>
+        <artifactId>eearly-admin-rest-adapter</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>si.result.eearly</groupId>
+        <artifactId>eearly-admin-grpc-adapter</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>si.result.eearly</groupId>
+        <artifactId>eearly-admin-service</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+</project>
