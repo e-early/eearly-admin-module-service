@@ -29,9 +29,6 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import org.testcontainers.containers.PostgreSQLContainer;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
 import si.result.project.eearly.dao.measurement.MeasurementDAO;
 import si.result.project.eearly.facade.measurement.MeasurementServiceFacade;
 import si.result.project.eearly.mapper.measurement.MeasurementMapperImpl;
@@ -39,16 +36,16 @@ import si.result.project.eearly.model.measurement.Measurement;
 import si.result.project.eearly.model.measurement.MeasurementType;
 import si.result.project.eearly.port.measurement.MeasurementService;
 import si.result.project.eearly.resource.measurement.MeasurementController;
+import si.result.project.eearly.test.CorePostgres;
 import si.result.rest.filter.config.RestFilterArgumentResolver;
 
 /**
- * Migrates an empty PostgreSQL database with all Flyway migrations and checks that every measurement type
+ * Migrates the PostgreSQL database with all Flyway migrations and checks that every measurement type
  * that is meant to be selectable has a catalogue row, and that the service and REST listing return them.
  */
 @DataJpaTest
 @ContextConfiguration(classes = MeasurementTypeSeedIntegrationTest.Cfg.class)
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Testcontainers
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
 @TestPropertySource(properties = {
         "spring.config.name=measurement-type-seed-test",
@@ -63,17 +60,9 @@ class MeasurementTypeSeedIntegrationTest {
     static class Cfg {
     }
 
-    @Container
-    static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:16-alpine");
-
     @DynamicPropertySource
     static void db(DynamicPropertyRegistry registry) {
-        registry.add("spring.datasource.url", POSTGRES::getJdbcUrl);
-        registry.add("spring.datasource.username", POSTGRES::getUsername);
-        registry.add("spring.datasource.password", POSTGRES::getPassword);
-        registry.add("spring.flyway.url", POSTGRES::getJdbcUrl);
-        registry.add("spring.flyway.user", POSTGRES::getUsername);
-        registry.add("spring.flyway.password", POSTGRES::getPassword);
+        CorePostgres.registerProperties(registry);
     }
 
     /** Enum values that are intentionally selectable, i.e. have exactly one catalogue row. */
