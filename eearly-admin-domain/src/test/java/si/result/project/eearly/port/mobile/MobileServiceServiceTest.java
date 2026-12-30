@@ -37,7 +37,7 @@ class MobileServiceServiceTest {
     private static final String CLIENT_TOKEN = "client-token-5d2b9e";
     // Distinctive values, so that any occurrence in the log output is the value itself.
     private static final String SECRET_LINK = "https://mobile.example.org/api/v1/onboarding/secret-code-9f3a7c1e";
-    private static final String SECRET_BODY = "secret-body-4c8e1b";
+    private static final String SECRET_BODY = "error-body-marker";
 
     private final UUID userId = UUID.randomUUID();
     private MockRestServiceServer server;
