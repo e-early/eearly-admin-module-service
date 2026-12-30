@@ -379,7 +379,8 @@ eearly-admin/
 ├── eearly-admin-rest-adapter/         REST + facades + HTTP model client
 ├── eearly-admin-domain/               domain model + ports
 ├── eearly-admin-persistence-adapter/  JPA + Flyway
-└── eearly-admin-grpc-adapter/         mobile gRPC clients
+├── eearly-admin-grpc-adapter/         mobile gRPC clients
+└── eearly-admin-test-support/         published test fixtures for add-on modules
 ```
 
 - Migrations: `eearly-admin-persistence-adapter/src/main/resources/db/migration/`
@@ -415,6 +416,43 @@ you need without versions:
 ```
 
 For local development, run `./mvnw install` to put the artifacts into your local Maven repository.
+
+### Testing add-ons against the core
+
+`eearly-admin-test-support` holds the test fixtures: a shared PostgreSQL container, the settings a full context needs,
+tokens, builders and recording fakes for the ports that call other systems. Docker must be running.
+
+```xml
+<dependency>
+  <groupId>si.result.eearly</groupId>
+  <artifactId>eearly-admin-test-support</artifactId>
+  <scope>test</scope> <!-- version from eearly-admin-bom -->
+</dependency>
+```
+
+```java
+@SpringBootTest // your application: @SpringBootApplication + @ComponentScan(basePackages = "si.result")
+@AutoConfigureMockMvc
+@ContextConfiguration(initializers = CoreTestEnvironment.class)
+@Import(CoreFakePortsConfiguration.class)
+class AddOnIntegrationTest {
+    @Autowired MockMvc mvc;
+    @Autowired FakeOrganizationClient organizationClient;
+
+    @Test
+    void administratorCreatesAnOrganization() throws Exception {
+        mvc.perform(post("/api/v1/organizations").with(CoreJwts.administrator())
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"name\":\"Test Organization\"}"))
+                .andExpect(status().isCreated());
+        assertThat(organizationClient.upsertedFacilities()).hasSize(1);
+    }
+}
+```
+
+The database is shared by all test classes of a JVM, so do not assume that it is empty.
+
+A module whose parent is `si.result.lib:spring-boot-service` also needs `org.springframework.security:spring-security-test`
+with version `${spring-security.version}` in its `dependencyManagement`: the parent manages a version that does not exist.
 
 ### Versioning and releases
 

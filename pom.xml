@@ -106,6 +106,20 @@
         <artifactId>eearly-admin-service</artifactId>
         <version>${project.version}</version>
       </dependency>
+      <dependency>
+        <groupId>si.result.eearly</groupId>
+        <artifactId>eearly-admin-test-support</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <!--
+        si.result.lib:spring-boot-service manages spring-security-test with a property that resolves to the Spring
+        Boot version, for which no artifact exists.
+      -->
+      <dependency>
+        <groupId>org.springframework.security</groupId>
+        <artifactId>spring-security-test</artifactId>
+        <version>${spring-security.version}</version>
+      </dependency>
       <!-- QR code image generation (ZXing core, Apache License 2.0) -->
       <dependency>
         <groupId>com.google.zxing</groupId>
@@ -164,6 +178,7 @@
     <module>eearly-admin-rest-adapter</module>
     <module>eearly-admin-persistence-adapter</module>
     <module>eearly-admin-grpc-adapter</module>
+    <module>eearly-admin-test-support</module>
     <module>eearly-admin-app</module>
     <module>eearly-admin-bom</module>
   </modules>

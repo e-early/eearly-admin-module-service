@@ -38,9 +38,6 @@ import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
-import org.testcontainers.containers.PostgreSQLContainer;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
 import si.result.project.eearly.dao.organization.OrganizationDAO;
 import si.result.project.eearly.facade.organization.OrganizationServiceFacade;
 import si.result.project.eearly.mapper.organization.OrganizationMapperImpl;
@@ -51,6 +48,7 @@ import si.result.project.eearly.model.organization.Organization;
 import si.result.project.eearly.port.organization.OrganizationClient;
 import si.result.project.eearly.port.organization.OrganizationService;
 import si.result.project.eearly.resource.organization.OrganizationController;
+import si.result.project.eearly.test.CorePostgres;
 import si.result.rest.filter.config.RestFilterArgumentResolver;
 import si.result.spring.boot.bricks.advice.ErrorResponseHandler;
 
@@ -61,7 +59,6 @@ import si.result.spring.boot.bricks.advice.ErrorResponseHandler;
 @DataJpaTest
 @ContextConfiguration(classes = OrganizationRestIntegrationTest.Cfg.class)
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Testcontainers
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
 @TestPropertySource(properties = {
         "spring.config.name=organization-rest-test",
@@ -102,17 +99,9 @@ class OrganizationRestIntegrationTest {
         }
     }
 
-    @Container
-    static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:16-alpine");
-
     @DynamicPropertySource
     static void db(DynamicPropertyRegistry registry) {
-        registry.add("spring.datasource.url", POSTGRES::getJdbcUrl);
-        registry.add("spring.datasource.username", POSTGRES::getUsername);
-        registry.add("spring.datasource.password", POSTGRES::getPassword);
-        registry.add("spring.flyway.url", POSTGRES::getJdbcUrl);
-        registry.add("spring.flyway.user", POSTGRES::getUsername);
-        registry.add("spring.flyway.password", POSTGRES::getPassword);
+        CorePostgres.registerProperties(registry);
     }
 
     private static final ObjectMapper JSON = new ObjectMapper();
