@@ -69,10 +69,20 @@
   </profiles>
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
+    <!-- 1.21.4 and later talk to Docker Engine 29+ (minimum API 1.40); 1.21.2 from the parent cannot -->
+    <testcontainers.version>1.21.4</testcontainers.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
   <dependencyManagement>
     <dependencies>
+      <!-- Takes precedence over the Testcontainers version imported through the parent -->
+      <dependency>
+        <groupId>org.testcontainers</groupId>
+        <artifactId>testcontainers-bom</artifactId>
+        <version>${testcontainers.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
       <dependency>
         <groupId>si.result.lib</groupId>
         <artifactId>spring-boot-service</artifactId>
